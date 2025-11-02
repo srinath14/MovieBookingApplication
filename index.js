@@ -1,14 +1,19 @@
 const express = require('express');
 const app = express();//express object
-const env = require('dotenv')
-const mongoose = require ('mongoose')
+const env = require('dotenv');
+const mongoose = require ('mongoose');
+const bodyParser = require('body-parser');
 const Movie = require('./models/movie.model');
 
+const MovieRoutes = require('./routes/movie.routes');
 
 
 env.config();
 
+app.use(bodyParser.urlencoded({extended:true}));
+app.use(bodyParser.json());
 
+MovieRoutes(app);//invoking movie routes
 app.get('/home', (req, res)=>{
     return res.json({
         success:true

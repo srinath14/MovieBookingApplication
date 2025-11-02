@@ -3,7 +3,7 @@ const mongoose = require('mongoose')
 const movieschema = new mongoose.Schema({
     name:{
         type:String,
-        requreed:true
+        required:true
     },
     Description:{
         type:String,
